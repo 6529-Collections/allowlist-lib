@@ -337,18 +337,18 @@ The `GET_COLLECTION_TRANSFERS` operation is fetching a list of NFT transfers (tr
 
 ###### Overview
 
-The `TRANSFER_POOL_CONSOLIDATE_WALLETS` operation is employed for consolidating wallets by leveraging the delegation tool's consolidations as captured in a specified snapshot block.
+The `TRANSFER_POOL_CONSOLIDATE_WALLETS` operation is kept so saved allowlists that include it still run. It validates its parameters and checks that the transfer pool exists, then leaves every transfer unchanged. It makes no API calls.
 
 ###### Parameters
 
 - **transferPoolId (String)**
 
-  - **Description**: The unique identifier of the transfer pool that will undergo wallet consolidation.
+  - **Description**: The unique identifier of the transfer pool.
   - **Requirements**:
     - Must be a valid string, corresponding to an existing transfer pool in the Janus system.
 
 - **consolidationBlockNumber (Number)**
-  - **Description**: The block number that will serve as the snapshot for the consolidation process.
+  - **Description**: A block number. It is validated but not used.
   - **Requirements**:
     - Must be a positive integer.
     - Should reference a valid block number in the blockchain.
@@ -413,18 +413,18 @@ The `CREATE_TOKEN_POOL` operation offers a structured approach to curate a dedic
 
 ###### Overview
 
-The `TOKEN_POOL_CONSOLIDATE_WALLETS` operation streamlines the wallets within a token pool using the advanced mechanisms of the delegation tool's consolidations, anchored at a specified snapshot block.
+The `TOKEN_POOL_CONSOLIDATE_WALLETS` operation is kept so saved allowlists that include it still run. It validates its parameters and checks that the token pool exists, then leaves every token owner unchanged. It makes no API calls. To consolidate owners, set `consolidateBlockNo` on `CREATE_TOKEN_POOL`.
 
 ###### Parameters
 
 - **tokenPoolId (String)**
 
-  - **Description**: The unique identifier for the token pool slated for wallet consolidation.
+  - **Description**: The unique identifier of the token pool.
   - **Requirements**:
     - Must be a valid string, matching an existing token pool within the Janus system.
 
 - **consolidationBlockNumber (Number)**
-  - **Description**: The specific block number that will act as the reference snapshot during the consolidation process.
+  - **Description**: A block number. It is validated but not used.
   - **Requirements**:
     - Must be a positive integer.
     - Should correlate to a legitimate block number on the blockchain.

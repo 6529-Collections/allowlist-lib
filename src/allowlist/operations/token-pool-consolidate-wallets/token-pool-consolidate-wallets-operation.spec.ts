@@ -3,23 +3,21 @@ import { defaultLogFactory } from './../../../logging/logging-emitter';
 import { AllowlistState } from './../../../allowlist/state-types/allowlist-state';
 import { TokenPoolConsolidateWalletsParams } from './token-pool-consolidate-wallets.types';
 import {
+  aTokenOwnership,
   aTokenPool,
   anAllowlistState,
 } from '../../../allowlist/state-types/allowlist-state.test.fixture';
 import { Mutable } from '../../../app-types';
-import {
-  anMemeConsolidations,
-  anMemeTokenPoolConsolidatedTokens,
-  anMemeTokenPoolTokens,
-} from '../../state-types/allowlist-state.test.fixture.large';
+import { TokenOwnership } from '../../state-types/token-ownership';
+
+const tokens = (): TokenOwnership[] => [
+  aTokenOwnership({ id: '1', owner: '0x1' }),
+  aTokenOwnership({ id: '2', owner: '0x2' }),
+  aTokenOwnership({ id: '3', owner: '0x3' }),
+];
 
 describe('TokenPoolConsolidateWalletsOperation', () => {
-  const op = new TokenPoolConsolidateWalletsOperation(
-    {
-      getAllConsolidations: jest.fn().mockResolvedValue(anMemeConsolidations()),
-    } as any,
-    defaultLogFactory,
-  );
+  const op = new TokenPoolConsolidateWalletsOperation(defaultLogFactory);
   let state: AllowlistState;
   let params: Mutable<
     TokenPoolConsolidateWalletsParams,
@@ -30,7 +28,7 @@ describe('TokenPoolConsolidateWalletsOperation', () => {
     state = anAllowlistState({
       tokenPools: [
         aTokenPool({
-          tokens: anMemeTokenPoolTokens(),
+          tokens: tokens(),
         }),
       ],
     });
@@ -100,10 +98,8 @@ describe('TokenPoolConsolidateWalletsOperation', () => {
     );
   });
 
-  it('consolidates wallets', async () => {
+  it('leaves token owners unchanged', async () => {
     await op.execute({ params, state });
-    expect(state.tokenPools[params.tokenPoolId].tokens).toEqual(
-      anMemeTokenPoolConsolidatedTokens(),
-    );
+    expect(state.tokenPools[params.tokenPoolId].tokens).toEqual(tokens());
   });
 });

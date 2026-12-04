@@ -10,12 +10,7 @@ import { Mutable } from '../../../app-types';
 import { anAllowlistLargeTransfers } from '../../state-types/allowlist-state.test.fixture.large';
 
 describe('TransferPoolConsolidateWalletsOperation', () => {
-  const op = new TransferPoolConsolidateWalletsOperation(
-    {
-      getAllConsolidations: jest.fn().mockResolvedValue([]),
-    } as any,
-    defaultLogFactory,
-  );
+  const op = new TransferPoolConsolidateWalletsOperation(defaultLogFactory);
   let state: AllowlistState;
   let params: Mutable<
     TransferPoolConsolidateWalletsParams,
@@ -96,7 +91,7 @@ describe('TransferPoolConsolidateWalletsOperation', () => {
     );
   });
 
-  it('consolidates wallets', async () => {
+  it('leaves transfer wallets unchanged', async () => {
     await op.execute({ params, state });
     expect(state.transferPools[params.transferPoolId].transfers).toEqual(
       anAllowlistLargeTransfers(),

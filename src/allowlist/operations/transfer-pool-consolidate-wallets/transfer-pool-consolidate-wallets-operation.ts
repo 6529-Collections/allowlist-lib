@@ -3,17 +3,18 @@ import { TransferPoolConsolidateWalletsParams } from './transfer-pool-consolidat
 import { AllowlistState } from '../../../allowlist/state-types/allowlist-state';
 import { Logger, LoggerFactory } from '../../../logging/logging-emitter';
 import { BadInputError } from '../../bad-input.error';
-import { SeizeApi } from '../../../services/seize/seize.api';
 
+/**
+ * Kept so saved allowlists that include this operation still run. It validates
+ * its params and checks that the pool exists, then leaves transfer wallets unchanged.
+ * It makes no API calls.
+ */
 export class TransferPoolConsolidateWalletsOperation
   implements AllowlistOperationExecutor
 {
   private readonly logger: Logger;
 
-  constructor(
-    private readonly seizeApi: SeizeApi,
-    loggerFactory: LoggerFactory,
-  ) {
+  constructor(loggerFactory: LoggerFactory) {
     this.logger = loggerFactory.create(
       TransferPoolConsolidateWalletsOperation.name,
     );
@@ -67,27 +68,6 @@ export class TransferPoolConsolidateWalletsOperation
         `Transfer pool ${params.transferPoolId} not found`,
       );
     }
-
-    const consolidations = await this.seizeApi.getAllConsolidations({
-      block: params.consolidationBlockNumber,
-    });
-    const consolidationsMap = consolidations.reduce<Record<string, string>>(
-      (acc, curr) => {
-        for (const wallet of curr.wallets) {
-          acc[wallet] = curr.primary;
-        }
-        return acc;
-      },
-      {},
-    );
-
-    state.transferPools[params.transferPoolId].transfers = state.transferPools[
-      params.transferPoolId
-    ].transfers.map((transfer) => ({
-      ...transfer,
-      to: consolidationsMap[transfer.to] ?? transfer.to,
-      from: consolidationsMap[transfer.from] ?? transfer.from,
-    }));
 
     this.logger.info('Executed TransferPoolConsolidateWallets operation');
   }

@@ -31,68 +31,68 @@ describe('TransferPoolConsolidateWalletsOperation', () => {
     };
   });
 
-  it('should throw if transferPoolId is missing', async () => {
+  it('should throw if transferPoolId is missing', () => {
     delete params.transferPoolId;
-    await expect(op.execute({ params, state })).rejects.toThrow(
+    expect(() => op.execute({ params, state })).toThrow(
       'Missing transferPoolId',
     );
   });
 
-  it('should throw if transferPoolId is not a string', async () => {
+  it('should throw if transferPoolId is not a string', () => {
     params.transferPoolId = 1 as any;
-    await expect(op.execute({ params, state })).rejects.toThrow(
+    expect(() => op.execute({ params, state })).toThrow(
       'Invalid transferPoolId',
     );
   });
 
-  it('should throw if transferPoolId is empty', async () => {
+  it('should throw if transferPoolId is empty', () => {
     params.transferPoolId = '';
-    await expect(op.execute({ params, state })).rejects.toThrow(
+    expect(() => op.execute({ params, state })).toThrow(
       'Invalid transferPoolId',
     );
   });
 
-  it('should throw if consolidationBlockNumber is missing', async () => {
+  it('should throw if consolidationBlockNumber is missing', () => {
     delete params.consolidationBlockNumber;
-    await expect(op.execute({ params, state })).rejects.toThrow(
+    expect(() => op.execute({ params, state })).toThrow(
       'Missing consolidationBlockNumber',
     );
   });
 
-  it('should throw if consolidationBlockNumber is not a number', async () => {
+  it('should throw if consolidationBlockNumber is not a number', () => {
     params.consolidationBlockNumber = '1' as any;
-    await expect(op.execute({ params, state })).rejects.toThrow(
+    expect(() => op.execute({ params, state })).toThrow(
       'Invalid consolidationBlockNumber',
     );
   });
 
-  it('should throw if consolidationBlockNumber is negative', async () => {
+  it('should throw if consolidationBlockNumber is negative', () => {
     params.consolidationBlockNumber = -1;
-    await expect(op.execute({ params, state })).rejects.toThrow(
+    expect(() => op.execute({ params, state })).toThrow(
       'Invalid consolidationBlockNumber',
     );
   });
 
-  it('should throw if consolidationBlockNumber is not an integer', async () => {
+  it('should throw if consolidationBlockNumber is not an integer', () => {
     params.consolidationBlockNumber = 1.1;
-    await expect(op.execute({ params, state })).rejects.toThrow(
+    expect(() => op.execute({ params, state })).toThrow(
       'Invalid consolidationBlockNumber',
     );
   });
 
-  it('validates params', async () => {
+  it('validates params', () => {
     expect(op.validate(params)).toBe(true);
   });
 
-  it('throws if transferPoolId does not exist', async () => {
+  it('throws if transferPoolId does not exist', () => {
     params.transferPoolId = 'does-not-exist';
-    await expect(op.execute({ params, state })).rejects.toThrow(
+    expect(() => op.execute({ params, state })).toThrow(
       'Transfer pool does-not-exist not found',
     );
   });
 
-  it('leaves transfer wallets unchanged', async () => {
-    await op.execute({ params, state });
+  it('leaves transfer wallets unchanged', () => {
+    op.execute({ params, state });
     expect(state.transferPools[params.transferPoolId].transfers).toEqual(
       anAllowlistLargeTransfers(),
     );

@@ -38,68 +38,60 @@ describe('TokenPoolConsolidateWalletsOperation', () => {
     };
   });
 
-  it('should throw if tokenPoolId is missing', async () => {
+  it('should throw if tokenPoolId is missing', () => {
     delete params.tokenPoolId;
-    await expect(op.execute({ params, state })).rejects.toThrow(
-      'Missing tokenPoolId',
-    );
+    expect(() => op.execute({ params, state })).toThrow('Missing tokenPoolId');
   });
 
-  it('should throw if tokenPoolId is not a string', async () => {
+  it('should throw if tokenPoolId is not a string', () => {
     params.tokenPoolId = 1 as any;
-    await expect(op.execute({ params, state })).rejects.toThrow(
-      'Invalid tokenPoolId',
-    );
+    expect(() => op.execute({ params, state })).toThrow('Invalid tokenPoolId');
   });
 
-  it('should throw if tokenPoolId is empty', async () => {
+  it('should throw if tokenPoolId is empty', () => {
     params.tokenPoolId = '';
-    await expect(op.execute({ params, state })).rejects.toThrow(
-      'Invalid tokenPoolId',
-    );
+    expect(() => op.execute({ params, state })).toThrow('Invalid tokenPoolId');
   });
 
-  it('should throw if consolidationBlockNumber is missing', async () => {
+  it('should throw if consolidationBlockNumber is missing', () => {
     delete params.consolidationBlockNumber;
-    await expect(op.execute({ params, state })).rejects.toThrow(
+    expect(() => op.execute({ params, state })).toThrow(
       'Missing consolidationBlockNumber',
     );
   });
 
-  it('should throw if consolidationBlockNumber is not a number', async () => {
+  it('should throw if consolidationBlockNumber is not a number', () => {
     params.consolidationBlockNumber = '1' as any;
-    await expect(op.execute({ params, state })).rejects.toThrow(
+    expect(() => op.execute({ params, state })).toThrow(
       'Invalid consolidationBlockNumber',
     );
   });
 
-  it('should throw if consolidationBlockNumber is negative', async () => {
+  it('should throw if consolidationBlockNumber is negative', () => {
     params.consolidationBlockNumber = -1;
-    await expect(op.execute({ params, state })).rejects.toThrow(
+    expect(() => op.execute({ params, state })).toThrow(
       'Invalid consolidationBlockNumber',
     );
   });
 
-  it('should throw if consolidationBlockNumber is not an integer', async () => {
+  it('should throw if consolidationBlockNumber is not an integer', () => {
     params.consolidationBlockNumber = 1.1;
-    await expect(op.execute({ params, state })).rejects.toThrow(
+    expect(() => op.execute({ params, state })).toThrow(
       'Invalid consolidationBlockNumber',
     );
   });
 
-  it('should validate params', async () => {
+  it('should validate params', () => {
     expect(op.validate(params)).toBe(true);
   });
 
-  it('should throw if tokenPool does not exist', async () => {
+  it('should throw if tokenPool does not exist', () => {
     params.tokenPoolId = 'does-not-exist';
-    await expect(op.execute({ params, state })).rejects.toThrow(
-      'Token pool not found',
-    );
+    expect(() => op.execute({ params, state })).toThrow('Token pool not found');
   });
 
-  it('leaves token owners unchanged', async () => {
-    await op.execute({ params, state });
+  it('leaves token owners unchanged', () => {
+    op.execute({ params, state });
     expect(state.tokenPools[params.tokenPoolId].tokens).toEqual(tokens());
   });
 });

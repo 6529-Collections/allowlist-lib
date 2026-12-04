@@ -52,7 +52,7 @@ export class TokenPoolConsolidateWalletsOperation
     return true;
   }
 
-  async execute({
+  execute({
     params,
     state,
   }: {

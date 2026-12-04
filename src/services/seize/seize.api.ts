@@ -1,10 +1,6 @@
 import { CommonTdhInfo, ConsolidatedTdhInfo, TdhInfo } from './tdh-info';
 import { Http, HttpResponse } from '../http';
 import { SeizeApiPage } from './seize-api-page';
-import {
-  ConsolidationMapping,
-  ConsolidationMappingPage,
-} from './consolidation-mapping';
 import { DelegateMapping, DelegateMappingPage } from './delegation-mapping';
 import { TokenOwnership } from '../../allowlist/state-types/token-ownership';
 import { parseCsv } from '../../utils/csv';
@@ -277,55 +273,6 @@ export class SeizeApi {
     private readonly apiUri: string,
     private readonly apiToken?: string,
   ) {}
-
-  async getAllConsolidations({
-    block,
-  }: {
-    block: number;
-  }): Promise<ConsolidationMapping[]> {
-    const result: ConsolidationMapping[] = [];
-    for (let page = 1; ; ) {
-      const resultPage = await this.getConsolidations({ block, page });
-      if (resultPage.next) {
-        page++;
-      } else {
-        break;
-      }
-    }
-    return result;
-  }
-
-  async getConsolidations({
-    block,
-    limit,
-    page,
-  }: {
-    block: number;
-    limit?: number;
-    page: number;
-  }): Promise<ConsolidationMappingPage> {
-    let headers = undefined;
-    if (this.apiToken) {
-      headers = { 'x-6529-auth': this.apiToken };
-    }
-    let endpoint = `${this.apiUri}/consolidations?block=${block}&page=${page}`;
-    if (limit) {
-      endpoint += `&page_size=${limit}`;
-    }
-    const result = await this.http.get<ConsolidationMappingPage>({
-      endpoint,
-      headers,
-    });
-
-    return {
-      ...result,
-      data: result.data.map((item) => ({
-        ...item,
-        wallets: item.wallets.map((wallet) => wallet.toLowerCase()),
-        primary: item.primary.toLowerCase(),
-      })),
-    };
-  }
 
   async getAllDelegations({
     block,

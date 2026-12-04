@@ -39,9 +39,7 @@ describe('CreateTokenPoolOperation', () => {
       {
         getContractSchema: jest.fn().mockResolvedValue(ContractSchema.ERC721),
       } as any,
-      {
-        getAllConsolidations: jest.fn().mockResolvedValue([]),
-      } as any,
+      {} as any,
       {
         getProfilesForSanctionedWallets: jest.fn().mockResolvedValue({
           [sanctionedWallet]: {
@@ -325,9 +323,7 @@ describe('CreateTokenPoolOperation', () => {
       {
         getContractSchema: jest.fn().mockResolvedValue(ContractSchema.ERC721),
       } as any,
-      {
-        getAllConsolidations: jest.fn().mockResolvedValue([]),
-      } as any,
+      {} as any,
       {
         getProfilesForSanctionedWallets,
       } as any,

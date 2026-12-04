@@ -7,6 +7,7 @@ import {
   anAllowlistState,
 } from '../../../allowlist/state-types/allowlist-state.test.fixture';
 import { Mutable } from '../../../app-types';
+import { itValidatesConsolidationBlockNumber } from '../consolidation-block-number.test.fixture';
 import { anAllowlistLargeTransfers } from '../../state-types/allowlist-state.test.fixture.large';
 
 describe('TransferPoolConsolidateWalletsOperation', () => {
@@ -52,32 +53,9 @@ describe('TransferPoolConsolidateWalletsOperation', () => {
     );
   });
 
-  it('should throw if consolidationBlockNumber is missing', () => {
-    delete params.consolidationBlockNumber;
-    expect(() => op.execute({ params, state })).toThrow(
-      'Missing consolidationBlockNumber',
-    );
-  });
-
-  it('should throw if consolidationBlockNumber is not a number', () => {
-    params.consolidationBlockNumber = '1' as any;
-    expect(() => op.execute({ params, state })).toThrow(
-      'Invalid consolidationBlockNumber',
-    );
-  });
-
-  it('should throw if consolidationBlockNumber is negative', () => {
-    params.consolidationBlockNumber = -1;
-    expect(() => op.execute({ params, state })).toThrow(
-      'Invalid consolidationBlockNumber',
-    );
-  });
-
-  it('should throw if consolidationBlockNumber is not an integer', () => {
-    params.consolidationBlockNumber = 1.1;
-    expect(() => op.execute({ params, state })).toThrow(
-      'Invalid consolidationBlockNumber',
-    );
+  itValidatesConsolidationBlockNumber({
+    params: () => params,
+    execute: () => op.execute({ params, state }),
   });
 
   it('validates params', () => {

@@ -94,6 +94,13 @@ lookups. It preserves the v2 NFT endpoint used for historical ownership
 snapshots. The library does not depend on the archived Alchemy SDK. Applications
 that inject their own SDK instance continue to own that instance's dependencies.
 
+`ethers` 6.17.0 pins `ws` 8.21.0, which is affected by
+[GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr).
+npm and Yarn ignore a dependency's own overrides, so consumers should force
+`ws` 8.23.1 themselves (npm `overrides` or Yarn `resolutions`) until `ethers`
+ships a fixed `ws`. The package check audits a consumer install with the same
+override.
+
 Historical owner token IDs accept decimal strings and explicitly `0x`-prefixed
 hexadecimal strings. Both normalize to exact decimal uint256 IDs without using
 JavaScript numbers. Malformed or out-of-range IDs fail instead of being silently
@@ -337,18 +344,18 @@ The `GET_COLLECTION_TRANSFERS` operation is fetching a list of NFT transfers (tr
 
 ###### Overview
 
-The `TRANSFER_POOL_CONSOLIDATE_WALLETS` operation is employed for consolidating wallets by leveraging the delegation tool's consolidations as captured in a specified snapshot block.
+The `TRANSFER_POOL_CONSOLIDATE_WALLETS` operation is kept so saved allowlists that include it still run. It validates its parameters and checks that the transfer pool exists, then leaves every transfer unchanged. It makes no API calls.
 
 ###### Parameters
 
 - **transferPoolId (String)**
 
-  - **Description**: The unique identifier of the transfer pool that will undergo wallet consolidation.
+  - **Description**: The unique identifier of the transfer pool.
   - **Requirements**:
     - Must be a valid string, corresponding to an existing transfer pool in the Janus system.
 
 - **consolidationBlockNumber (Number)**
-  - **Description**: The block number that will serve as the snapshot for the consolidation process.
+  - **Description**: A block number. It is validated but not used.
   - **Requirements**:
     - Must be a positive integer.
     - Should reference a valid block number in the blockchain.
@@ -413,18 +420,18 @@ The `CREATE_TOKEN_POOL` operation offers a structured approach to curate a dedic
 
 ###### Overview
 
-The `TOKEN_POOL_CONSOLIDATE_WALLETS` operation streamlines the wallets within a token pool using the advanced mechanisms of the delegation tool's consolidations, anchored at a specified snapshot block.
+The `TOKEN_POOL_CONSOLIDATE_WALLETS` operation is kept so saved allowlists that include it still run. It validates its parameters and checks that the token pool exists, then leaves every token owner unchanged. It makes no API calls. To consolidate owners, set `consolidateBlockNo` on `CREATE_TOKEN_POOL`.
 
 ###### Parameters
 
 - **tokenPoolId (String)**
 
-  - **Description**: The unique identifier for the token pool slated for wallet consolidation.
+  - **Description**: The unique identifier of the token pool.
   - **Requirements**:
     - Must be a valid string, matching an existing token pool within the Janus system.
 
 - **consolidationBlockNumber (Number)**
-  - **Description**: The specific block number that will act as the reference snapshot during the consolidation process.
+  - **Description**: A block number. It is validated but not used.
   - **Requirements**:
     - Must be a positive integer.
     - Should correlate to a legitimate block number on the blockchain.

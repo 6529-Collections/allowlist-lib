@@ -203,14 +203,10 @@ export class AllowlistCreator {
         loggerFactoryImpl,
       ),
       TRANSFER_POOL_CONSOLIDATE_WALLETS:
-        new TransferPoolConsolidateWalletsOperation(
-          seizeApi,
-          loggerFactoryImpl,
-        ),
+        new TransferPoolConsolidateWalletsOperation(loggerFactoryImpl),
       COMPONENT_SELECT_RANDOM_PERCENTAGE_WALLETS:
         new ComponentSelectRandomPercentageWalletsOperation(loggerFactoryImpl),
       TOKEN_POOL_CONSOLIDATE_WALLETS: new TokenPoolConsolidateWalletsOperation(
-        seizeApi,
         loggerFactoryImpl,
       ),
       ITEM_REMOVE_WALLETS_FROM_CERTAIN_TOKEN_POOLS:

@@ -68,9 +68,15 @@ try {
 
   const consumer = join(temp, 'consumer');
   mkdirSync(consumer);
+  // Consumers apply the same overrides as this package (see README), because
+  // npm ignores a dependency's own overrides.
   writeFileSync(
     join(consumer, 'package.json'),
-    JSON.stringify({ name: 'allowlist-package-smoke', private: true }),
+    JSON.stringify({
+      name: 'allowlist-package-smoke',
+      private: true,
+      overrides: manifest.overrides ?? {},
+    }),
   );
   run(
     npm,

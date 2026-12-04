@@ -3,6 +3,7 @@ import { AllowlistCreator } from './allowlist-creator';
 import { AllowlistCreatorConfig } from './allowlist-creator.config';
 import { AllowlistOperationCode } from './allowlist-operation-code';
 import { OfacApi } from '../services/screening/listproviders/ofac/ofac.api';
+import { Http } from '../services/http';
 
 const getBaseConfig = (): AllowlistCreatorConfig => ({
   etherscanApiKey: 'test-etherscan-key',
@@ -74,6 +75,30 @@ describe('AllowlistCreator configuration', () => {
     await creator.execute(operations);
 
     expect(getSanctionedWallets).toHaveBeenCalledTimes(1);
+  });
+
+  it('replays a saved TOKEN_POOL_CONSOLIDATE_WALLETS operation without HTTP requests', async () => {
+    const getResponse = jest.spyOn(Http.prototype, 'getResponse');
+    const creator = AllowlistCreator.getInstance({
+      ...getBaseConfig(),
+      ofacCheckEnabled: false,
+    });
+
+    const state = await creator.execute([
+      ...operations,
+      {
+        code: AllowlistOperationCode.TOKEN_POOL_CONSOLIDATE_WALLETS,
+        params: {
+          tokenPoolId: 'token-pool-1',
+          consolidationBlockNumber: 123,
+        },
+      },
+    ]);
+
+    expect(getResponse).not.toHaveBeenCalled();
+    expect(state.tokenPools['token-pool-1'].tokens).toEqual([
+      { id: '1', contract: '0x123', owner: '0xowner' },
+    ]);
   });
 
   it('rejects non-boolean OFAC check values at runtime', () => {

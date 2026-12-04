@@ -52,6 +52,9 @@
   "engines": {
     "node": ">=18"
   },
+  "overrides": {
+    "ws": "8.23.1"
+  },
   "scripts": {
     "build": "node scripts/build.cjs",
     "prepack": "npm run build",

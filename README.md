@@ -94,6 +94,13 @@ lookups. It preserves the v2 NFT endpoint used for historical ownership
 snapshots. The library does not depend on the archived Alchemy SDK. Applications
 that inject their own SDK instance continue to own that instance's dependencies.
 
+`ethers` 6.17.0 pins `ws` 8.21.0, which is affected by
+[GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr).
+npm and Yarn ignore a dependency's own overrides, so consumers should force
+`ws` 8.23.1 themselves (npm `overrides` or Yarn `resolutions`) until `ethers`
+ships a fixed `ws`. The package check audits a consumer install with the same
+override.
+
 Historical owner token IDs accept decimal strings and explicitly `0x`-prefixed
 hexadecimal strings. Both normalize to exact decimal uint256 IDs without using
 JavaScript numbers. Malformed or out-of-range IDs fail instead of being silently

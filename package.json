@@ -59,14 +59,14 @@
       ".": "7.0.2",
       "minimatch": "11.0.16"
     },
-    "ws": "8.23.3"
+    "ws": "8.23.4"
   },
   "resolutions": {
     "flat-cache": "4.0.1",
     "glob": "14.0.9",
     "test-exclude": "7.0.2",
     "**/test-exclude/minimatch": "11.0.16",
-    "ws": "8.23.3"
+    "ws": "8.23.4"
   },
   "scripts": {
     "build": "node scripts/build.cjs",

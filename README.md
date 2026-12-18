@@ -97,7 +97,7 @@ that inject their own SDK instance continue to own that instance's dependencies.
 `ethers` 6.17.0 pins `ws` 8.21.0, which is affected by
 [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr).
 npm and Yarn ignore a dependency's own overrides, so consumers should force
-`ws` 8.23.3 themselves (npm `overrides` or Yarn `resolutions`) until `ethers`
+`ws` 8.23.4 themselves (npm `overrides` or Yarn `resolutions`) until `ethers`
 ships a fixed `ws`. The package check audits a consumer install with the same
 override.
 

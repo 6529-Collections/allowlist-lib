@@ -32,7 +32,7 @@ describe('CreateWalletPoolOperation', () => {
           '0xc6400a5584db71e41b0e5dfbdc769b54b91256cd',
         ],
       }),
-    ).toThrowError('Missing id');
+    ).toThrow('Missing id');
   });
 
   it('throws if id is not a string', () => {
@@ -46,7 +46,7 @@ describe('CreateWalletPoolOperation', () => {
           '0xc6400a5584db71e41b0e5dfbdc769b54b91256cd',
         ],
       }),
-    ).toThrowError('Invalid id');
+    ).toThrow('Invalid id');
   });
 
   it('throws if id is empty', () => {
@@ -60,7 +60,7 @@ describe('CreateWalletPoolOperation', () => {
           '0xc6400a5584db71e41b0e5dfbdc769b54b91256cd',
         ],
       }),
-    ).toThrowError('Invalid id');
+    ).toThrow('Invalid id');
   });
 
   it('throws if name is missing', () => {
@@ -73,7 +73,7 @@ describe('CreateWalletPoolOperation', () => {
           '0xc6400a5584db71e41b0e5dfbdc769b54b91256cd',
         ],
       }),
-    ).toThrowError('Missing name');
+    ).toThrow('Missing name');
   });
 
   it('throws if name is not a string', () => {
@@ -87,7 +87,7 @@ describe('CreateWalletPoolOperation', () => {
           '0xc6400a5584db71e41b0e5dfbdc769b54b91256cd',
         ],
       }),
-    ).toThrowError('Invalid name');
+    ).toThrow('Invalid name');
   });
 
   it('throws if name is empty', () => {
@@ -101,7 +101,7 @@ describe('CreateWalletPoolOperation', () => {
           '0xc6400a5584db71e41b0e5dfbdc769b54b91256cd',
         ],
       }),
-    ).toThrowError('Invalid name');
+    ).toThrow('Invalid name');
   });
 
   it('throws if description is missing', () => {
@@ -114,7 +114,7 @@ describe('CreateWalletPoolOperation', () => {
           '0xc6400a5584db71e41b0e5dfbdc769b54b91256cd',
         ],
       }),
-    ).toThrowError('Missing description');
+    ).toThrow('Missing description');
   });
 
   it('throws if description is not a string', () => {
@@ -128,7 +128,7 @@ describe('CreateWalletPoolOperation', () => {
           '0xc6400a5584db71e41b0e5dfbdc769b54b91256cd',
         ],
       }),
-    ).toThrowError('Invalid description');
+    ).toThrow('Invalid description');
   });
 
   it('throws if description is empty', () => {
@@ -142,7 +142,7 @@ describe('CreateWalletPoolOperation', () => {
           '0xc6400a5584db71e41b0e5dfbdc769b54b91256cd',
         ],
       }),
-    ).toThrowError('Invalid description');
+    ).toThrow('Invalid description');
   });
 
   it('throws if wallets is missing', () => {
@@ -152,7 +152,7 @@ describe('CreateWalletPoolOperation', () => {
         name: 'wp 1',
         description: 'wp 1 description',
       }),
-    ).toThrowError('Missing wallets');
+    ).toThrow('Missing wallets');
   });
 
   it('throws if wallets is not an array', () => {
@@ -163,7 +163,7 @@ describe('CreateWalletPoolOperation', () => {
         description: 'wp 1 description',
         wallets: 1,
       }),
-    ).toThrowError('Invalid wallets');
+    ).toThrow('Invalid wallets');
   });
 
   it('throws if wallets is empty', () => {
@@ -174,7 +174,7 @@ describe('CreateWalletPoolOperation', () => {
         description: 'wp 1 description',
         wallets: [],
       }),
-    ).toThrowError('Invalid wallets');
+    ).toThrow('Invalid wallets');
   });
 
   it('throws if wallets contains non-string values', () => {
@@ -185,7 +185,7 @@ describe('CreateWalletPoolOperation', () => {
         description: 'wp 1 description',
         wallets: [1, 2],
       }),
-    ).toThrowError('Invalid wallets');
+    ).toThrow('Invalid wallets');
   });
 
   it('throws if wallets contains empty strings', () => {
@@ -196,7 +196,7 @@ describe('CreateWalletPoolOperation', () => {
         description: 'wp 1 description',
         wallets: ['', ''],
       }),
-    ).toThrowError('Invalid wallets');
+    ).toThrow('Invalid wallets');
   });
 
   it('throws if wallets contains invalid addresses', () => {
@@ -207,7 +207,7 @@ describe('CreateWalletPoolOperation', () => {
         description: 'wp 1 description',
         wallets: ['0x123', '0x456'],
       }),
-    ).toThrowError('Invalid wallets');
+    ).toThrow('Invalid wallets');
   });
 
   it('throws if wallets contains duplicate addresses', () => {
@@ -221,7 +221,7 @@ describe('CreateWalletPoolOperation', () => {
           '0xfd22004806a6846ea67ad883356be810f0428793',
         ],
       }),
-    ).toThrowError('Invalid wallets');
+    ).toThrow('Invalid wallets');
   });
 
   it('validates params', () => {

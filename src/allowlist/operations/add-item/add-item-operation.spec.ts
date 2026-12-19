@@ -17,7 +17,7 @@ describe('AddItemOperation', () => {
         name: 'Item 1',
         description: 'Item 1 description',
       }),
-    ).toThrowError('Missing id');
+    ).toThrow('Missing id');
   });
 
   it('should throw an error if id is not a string', () => {
@@ -28,7 +28,7 @@ describe('AddItemOperation', () => {
         name: 'Item 1',
         description: 'Item 1 description',
       }),
-    ).toThrowError('Invalid id');
+    ).toThrow('Invalid id');
   });
 
   it('should throw an error if id is empty', () => {
@@ -39,7 +39,7 @@ describe('AddItemOperation', () => {
         name: 'Item 1',
         description: 'Item 1 description',
       }),
-    ).toThrowError('Invalid id');
+    ).toThrow('Invalid id');
   });
 
   it('should throw an error if componentId is missing', () => {
@@ -49,7 +49,7 @@ describe('AddItemOperation', () => {
         name: 'Item 1',
         description: 'Item 1 description',
       }),
-    ).toThrowError('Missing componentId');
+    ).toThrow('Missing componentId');
   });
 
   it('should throw an error if componentId is not a string', () => {
@@ -60,7 +60,7 @@ describe('AddItemOperation', () => {
         name: 'Item 1',
         description: 'Item 1 description',
       }),
-    ).toThrowError('Invalid componentId');
+    ).toThrow('Invalid componentId');
   });
 
   it('should throw an error if componentId is empty', () => {
@@ -71,7 +71,7 @@ describe('AddItemOperation', () => {
         name: 'Item 1',
         description: 'Item 1 description',
       }),
-    ).toThrowError('Invalid componentId');
+    ).toThrow('Invalid componentId');
   });
 
   it('should throw an error if name is missing', () => {
@@ -81,7 +81,7 @@ describe('AddItemOperation', () => {
         id: 'item-1',
         description: 'Item 1 description',
       }),
-    ).toThrowError('Missing name');
+    ).toThrow('Missing name');
   });
 
   it('should throw an error if name is not a string', () => {
@@ -92,7 +92,7 @@ describe('AddItemOperation', () => {
         name: 1,
         description: 'Item 1 description',
       }),
-    ).toThrowError('Invalid name');
+    ).toThrow('Invalid name');
   });
 
   it('should throw an error if name is empty', () => {
@@ -103,7 +103,7 @@ describe('AddItemOperation', () => {
         name: '',
         description: 'Item 1 description',
       }),
-    ).toThrowError('Invalid name');
+    ).toThrow('Invalid name');
   });
 
   it('should throw an error if description is missing', () => {
@@ -113,7 +113,7 @@ describe('AddItemOperation', () => {
         id: 'item-1',
         name: 'Item 1',
       }),
-    ).toThrowError('Missing description');
+    ).toThrow('Missing description');
   });
 
   it('should throw an error if description is not a string', () => {
@@ -124,7 +124,7 @@ describe('AddItemOperation', () => {
         name: 'Item 1',
         description: 1,
       }),
-    ).toThrowError('Invalid description');
+    ).toThrow('Invalid description');
   });
 
   it('should throw an error if description is empty', () => {
@@ -135,7 +135,7 @@ describe('AddItemOperation', () => {
         name: 'Item 1',
         description: '',
       }),
-    ).toThrowError('Invalid description');
+    ).toThrow('Invalid description');
   });
 
   it('should throw an error if poolId is missing', () => {
@@ -147,7 +147,7 @@ describe('AddItemOperation', () => {
         description: 'Item 1 description',
         poolType: Pool.TOKEN_POOL,
       }),
-    ).toThrowError('Missing poolId');
+    ).toThrow('Missing poolId');
   });
 
   it('should throw an error if poolId is not a string', () => {
@@ -160,7 +160,7 @@ describe('AddItemOperation', () => {
         poolId: 1,
         poolType: Pool.TOKEN_POOL,
       }),
-    ).toThrowError('Invalid poolId');
+    ).toThrow('Invalid poolId');
   });
 
   it('should throw an error if poolId is empty', () => {
@@ -173,7 +173,7 @@ describe('AddItemOperation', () => {
         poolId: '',
         poolType: Pool.TOKEN_POOL,
       }),
-    ).toThrowError('Invalid poolId');
+    ).toThrow('Invalid poolId');
   });
 
   it('should throw an error if poolType is missing', () => {
@@ -185,7 +185,7 @@ describe('AddItemOperation', () => {
         description: 'Item 1 description',
         poolId: 'token-pool-1',
       }),
-    ).toThrowError('Missing poolType');
+    ).toThrow('Missing poolType');
   });
 
   it('should throw an error if poolType is not a string', () => {
@@ -198,7 +198,7 @@ describe('AddItemOperation', () => {
         poolId: 'token-pool-1',
         poolType: 1,
       }),
-    ).toThrowError('Invalid poolType');
+    ).toThrow('Invalid poolType');
   });
 
   it('should throw an error if poolType is empty', () => {
@@ -211,7 +211,7 @@ describe('AddItemOperation', () => {
         poolId: 'token-pool-1',
         poolType: '',
       }),
-    ).toThrowError('Invalid poolType');
+    ).toThrow('Invalid poolType');
   });
 
   it('should throw an error if poolType is not a valid pool type', () => {
@@ -224,7 +224,7 @@ describe('AddItemOperation', () => {
         poolId: 'token-pool-1',
         poolType: Pool.WALLET_POOL,
       }),
-    ).toThrowError('Invalid poolType');
+    ).toThrow('Invalid poolType');
   });
 
   it('should validate params', () => {
@@ -237,7 +237,7 @@ describe('AddItemOperation', () => {
         poolId: 'token-pool-1',
         poolType: Pool.TOKEN_POOL,
       }),
-    ).not.toThrowError();
+    ).not.toThrow();
   });
 
   it('should add a new item with correct insertion order', () => {
@@ -273,7 +273,7 @@ describe('AddItemOperation', () => {
         },
         state: state,
       }),
-    ).toThrowError("Component 'component-2' does not exist");
+    ).toThrow("Component 'component-2' does not exist");
   });
 
   it('should throw an error if component is not defined', () => {
@@ -290,7 +290,7 @@ describe('AddItemOperation', () => {
         },
         state: state,
       }),
-    ).toThrowError("Component 'component-2' does not exist");
+    ).toThrow("Component 'component-2' does not exist");
   });
 
   it('should throw an error if token pool does not exist', () => {
@@ -307,7 +307,7 @@ describe('AddItemOperation', () => {
         },
         state: state,
       }),
-    ).toThrowError("Token pool 'token-pool-2' does not exist");
+    ).toThrow("Token pool 'token-pool-2' does not exist");
   });
 
   it('should throw an error if custom token pool does not exist', () => {
@@ -324,7 +324,7 @@ describe('AddItemOperation', () => {
         },
         state: state,
       }),
-    ).toThrowError("Custom token pool 'custom-token-pool-2' does not exist");
+    ).toThrow("Custom token pool 'custom-token-pool-2' does not exist");
   });
 
   it('should throw an error if wallet pool is used', () => {
@@ -341,6 +341,6 @@ describe('AddItemOperation', () => {
         },
         state: state,
       }),
-    ).toThrowError('Invalid poolType');
+    ).toThrow('Invalid poolType');
   });
 });

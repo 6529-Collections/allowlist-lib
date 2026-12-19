@@ -11,7 +11,7 @@ describe('AddPhaseOperation', () => {
         name: 'Phase 1',
         description: 'Phase 1 description',
       }),
-    ).toThrowError('Missing id');
+    ).toThrow('Missing id');
   });
 
   it('should throw an error if id is not a string', () => {
@@ -21,7 +21,7 @@ describe('AddPhaseOperation', () => {
         name: 'Phase 1',
         description: 'Phase 1 description',
       }),
-    ).toThrowError('Invalid id');
+    ).toThrow('Invalid id');
   });
 
   it('should throw an error if id is empty', () => {
@@ -31,7 +31,7 @@ describe('AddPhaseOperation', () => {
         name: 'Phase 1',
         description: 'Phase 1 description',
       }),
-    ).toThrowError('Invalid id');
+    ).toThrow('Invalid id');
   });
 
   it('should throw an error if name is missing', () => {
@@ -40,7 +40,7 @@ describe('AddPhaseOperation', () => {
         id: 'phase-1',
         description: 'Phase 1 description',
       }),
-    ).toThrowError('Missing name');
+    ).toThrow('Missing name');
   });
 
   it('should throw an error if name is not a string', () => {
@@ -50,7 +50,7 @@ describe('AddPhaseOperation', () => {
         name: 1,
         description: 'Phase 1 description',
       }),
-    ).toThrowError('Invalid name');
+    ).toThrow('Invalid name');
   });
 
   it('should throw an error if name is empty', () => {
@@ -60,7 +60,7 @@ describe('AddPhaseOperation', () => {
         name: '',
         description: 'Phase 1 description',
       }),
-    ).toThrowError('Invalid name');
+    ).toThrow('Invalid name');
   });
 
   it('should throw an error if description is missing', () => {
@@ -69,7 +69,7 @@ describe('AddPhaseOperation', () => {
         id: 'phase-1',
         name: 'Phase 1',
       }),
-    ).toThrowError('Missing description');
+    ).toThrow('Missing description');
   });
 
   it('should throw an error if description is not a string', () => {
@@ -79,7 +79,7 @@ describe('AddPhaseOperation', () => {
         name: 'Phase 1',
         description: 1,
       }),
-    ).toThrowError('Invalid description');
+    ).toThrow('Invalid description');
   });
 
   it('should throw an error if description is empty', () => {
@@ -89,7 +89,7 @@ describe('AddPhaseOperation', () => {
         name: 'Phase 1',
         description: '',
       }),
-    ).toThrowError('Invalid description');
+    ).toThrow('Invalid description');
   });
 
   it('should validate a valid params object', () => {
@@ -99,7 +99,7 @@ describe('AddPhaseOperation', () => {
         name: 'Phase 1',
         description: 'Phase 1 description',
       }),
-    ).not.toThrowError();
+    ).not.toThrow();
   });
 
   it('should add a new phase with correct insertion order', () => {

@@ -42,7 +42,7 @@ describe('ItemRemoveLastNTokensOperation', () => {
       op.validate({
         count: 2,
       }),
-    ).toThrowError('Missing itemId');
+    ).toThrow('Missing itemId');
   });
 
   it('throws error if itemId is not a string', () => {
@@ -51,7 +51,7 @@ describe('ItemRemoveLastNTokensOperation', () => {
         itemId: 1,
         count: 2,
       }),
-    ).toThrowError('Invalid itemId');
+    ).toThrow('Invalid itemId');
   });
 
   it('throws error if count is missing', () => {
@@ -59,7 +59,7 @@ describe('ItemRemoveLastNTokensOperation', () => {
       op.validate({
         itemId: 'item-1',
       }),
-    ).toThrowError('Missing count');
+    ).toThrow('Missing count');
   });
 
   it('throws error if count is not a number', () => {
@@ -68,7 +68,7 @@ describe('ItemRemoveLastNTokensOperation', () => {
         itemId: 'item-1',
         count: '2',
       }),
-    ).toThrowError('Invalid count');
+    ).toThrow('Invalid count');
   });
 
   it('throws error if count is negative', () => {
@@ -77,7 +77,7 @@ describe('ItemRemoveLastNTokensOperation', () => {
         itemId: 'item-1',
         count: -1,
       }),
-    ).toThrowError('Invalid count');
+    ).toThrow('Invalid count');
   });
 
   it('validates params', () => {

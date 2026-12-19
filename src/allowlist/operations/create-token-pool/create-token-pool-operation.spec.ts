@@ -72,7 +72,7 @@ describe('CreateTokenPoolOperation', () => {
         contract: '0x123',
         blockNo: 123,
       }),
-    ).toThrowError('Missing id');
+    ).toThrow('Missing id');
   });
 
   it('throws if id is not a string', () => {
@@ -85,7 +85,7 @@ describe('CreateTokenPoolOperation', () => {
         contract: '0x123',
         blockNo: 123,
       }),
-    ).toThrowError('Invalid id');
+    ).toThrow('Invalid id');
   });
 
   it('throws if id is empty', () => {
@@ -98,7 +98,7 @@ describe('CreateTokenPoolOperation', () => {
         contract: '0x123',
         blockNo: 123,
       }),
-    ).toThrowError('Invalid id');
+    ).toThrow('Invalid id');
   });
 
   it('throws if tokenIds is present but not a string or null or undefined', () => {
@@ -112,7 +112,7 @@ describe('CreateTokenPoolOperation', () => {
         blockNo: 123,
         consolidateBlockNo: null,
       }),
-    ).toThrowError('Invalid tokenIds');
+    ).toThrow('Invalid tokenIds');
   });
 
   it('throws if tokenIds is a empty string', () => {
@@ -126,7 +126,7 @@ describe('CreateTokenPoolOperation', () => {
         blockNo: 123,
         consolidateBlockNo: null,
       }),
-    ).toThrowError('Invalid tokenIds');
+    ).toThrow('Invalid tokenIds');
   });
 
   it('throws if tokenIds is a string with invalid format', () => {
@@ -140,7 +140,7 @@ describe('CreateTokenPoolOperation', () => {
         blockNo: 123,
         consolidateBlockNo: null,
       }),
-    ).toThrowError('Invalid tokenIds');
+    ).toThrow('Invalid tokenIds');
   });
 
   it('throws if transferPoolId is missing', () => {
@@ -153,7 +153,7 @@ describe('CreateTokenPoolOperation', () => {
         blockNo: 123,
         consolidateBlockNo: null,
       }),
-    ).toThrowError('Missing contract');
+    ).toThrow('Missing contract');
   });
 
   it('throws if transferPoolId is not a string', () => {
@@ -166,7 +166,7 @@ describe('CreateTokenPoolOperation', () => {
         contract: 123,
         blockNo: 123,
       }),
-    ).toThrowError('Invalid contract');
+    ).toThrow('Invalid contract');
   });
 
   it('throws if transferPoolId is empty', () => {
@@ -179,7 +179,7 @@ describe('CreateTokenPoolOperation', () => {
         contract: '',
         blockNo: 123,
       }),
-    ).toThrowError('Invalid contract');
+    ).toThrow('Invalid contract');
   });
 
   it('validates if tokenIds is null', () => {
@@ -235,7 +235,7 @@ describe('CreateTokenPoolOperation', () => {
         blockNo: 123,
         consolidateBlockNo: '123',
       }),
-    ).toThrowError('Invalid consolidateBlockNo');
+    ).toThrow('Invalid consolidateBlockNo');
   });
 
   it('throws if consolidateBlockNo is a negative number', () => {
@@ -249,7 +249,7 @@ describe('CreateTokenPoolOperation', () => {
         blockNo: 123,
         consolidateBlockNo: -1,
       }),
-    ).toThrowError('Invalid consolidateBlockNo');
+    ).toThrow('Invalid consolidateBlockNo');
   });
 
   it('throws if consolidateBlockNo is a float number', () => {
@@ -263,7 +263,7 @@ describe('CreateTokenPoolOperation', () => {
         blockNo: 123,
         consolidateBlockNo: 1.1,
       }),
-    ).toThrowError('Invalid consolidateBlockNo');
+    ).toThrow('Invalid consolidateBlockNo');
   });
 
   it('validates if consolidateBlockNo is null', () => {

@@ -35,7 +35,7 @@ describe('CreateCustomTokenPoolOperation', () => {
         description: 'ctp 2 description',
         tokens: [],
       }),
-    ).toThrowError('Missing id');
+    ).toThrow('Missing id');
   });
 
   it('throws if id is not a string', () => {
@@ -46,7 +46,7 @@ describe('CreateCustomTokenPoolOperation', () => {
         description: 'ctp 2 description',
         tokens: [],
       }),
-    ).toThrowError('Invalid id');
+    ).toThrow('Invalid id');
   });
 
   it('throws if id is empty', () => {
@@ -57,7 +57,7 @@ describe('CreateCustomTokenPoolOperation', () => {
         description: 'ctp 2 description',
         tokens: [],
       }),
-    ).toThrowError('Invalid id');
+    ).toThrow('Invalid id');
   });
 
   it('throws if name is missing', () => {
@@ -67,7 +67,7 @@ describe('CreateCustomTokenPoolOperation', () => {
         description: 'ctp 2 description',
         tokens: [],
       }),
-    ).toThrowError('Missing name');
+    ).toThrow('Missing name');
   });
 
   it('throws if name is not a string', () => {
@@ -78,7 +78,7 @@ describe('CreateCustomTokenPoolOperation', () => {
         description: 'ctp 2 description',
         tokens: [],
       }),
-    ).toThrowError('Invalid name');
+    ).toThrow('Invalid name');
   });
 
   it('throws if name is empty', () => {
@@ -89,7 +89,7 @@ describe('CreateCustomTokenPoolOperation', () => {
         description: 'ctp 2 description',
         tokens: [],
       }),
-    ).toThrowError('Invalid name');
+    ).toThrow('Invalid name');
   });
 
   it('throws if description is missing', () => {
@@ -99,7 +99,7 @@ describe('CreateCustomTokenPoolOperation', () => {
         name: 'ctp 2',
         tokens: [],
       }),
-    ).toThrowError('Missing description');
+    ).toThrow('Missing description');
   });
 
   it('throws if description is not a string', () => {
@@ -110,7 +110,7 @@ describe('CreateCustomTokenPoolOperation', () => {
         description: 1,
         tokens: [],
       }),
-    ).toThrowError('Invalid description');
+    ).toThrow('Invalid description');
   });
 
   it('throws if description is empty', () => {
@@ -121,7 +121,7 @@ describe('CreateCustomTokenPoolOperation', () => {
         description: '',
         tokens: [],
       }),
-    ).toThrowError('Invalid description');
+    ).toThrow('Invalid description');
   });
 
   it('throws if tokens is missing', () => {
@@ -131,7 +131,7 @@ describe('CreateCustomTokenPoolOperation', () => {
         name: 'ctp 2',
         description: 'ctp 2 description',
       }),
-    ).toThrowError('Missing tokens');
+    ).toThrow('Missing tokens');
   });
 
   it('throws if tokens is not an array', () => {
@@ -142,7 +142,7 @@ describe('CreateCustomTokenPoolOperation', () => {
         description: 'ctp 2 description',
         tokens: 1,
       }),
-    ).toThrowError('Invalid tokens');
+    ).toThrow('Invalid tokens');
   });
 
   it('throws if tokens is empty', () => {
@@ -153,7 +153,7 @@ describe('CreateCustomTokenPoolOperation', () => {
         description: 'ctp 2 description',
         tokens: [],
       }),
-    ).toThrowError('Invalid tokens');
+    ).toThrow('Invalid tokens');
   });
 
   it('throws if tokens is not an array of objects', () => {
@@ -164,7 +164,7 @@ describe('CreateCustomTokenPoolOperation', () => {
         description: 'ctp 2 description',
         tokens: [1],
       }),
-    ).toThrowError('Invalid tokens');
+    ).toThrow('Invalid tokens');
   });
 
   it('throws if some token have id and some not', () => {
@@ -183,7 +183,7 @@ describe('CreateCustomTokenPoolOperation', () => {
           },
         ],
       }),
-    ).toThrowError('Invalid tokens');
+    ).toThrow('Invalid tokens');
   });
 
   it('throws if token id is not string', () => {
@@ -199,7 +199,7 @@ describe('CreateCustomTokenPoolOperation', () => {
           },
         ],
       }),
-    ).toThrowError('Invalid tokens');
+    ).toThrow('Invalid tokens');
   });
 
   it('throws is token id is empty', () => {
@@ -215,7 +215,7 @@ describe('CreateCustomTokenPoolOperation', () => {
           },
         ],
       }),
-    ).toThrowError('Invalid tokens');
+    ).toThrow('Invalid tokens');
   });
 
   it('throws if token missing owner', () => {
@@ -230,7 +230,7 @@ describe('CreateCustomTokenPoolOperation', () => {
           },
         ],
       }),
-    ).toThrowError('Invalid tokens');
+    ).toThrow('Invalid tokens');
   });
 
   it('throws if token owner is not string', () => {
@@ -246,7 +246,7 @@ describe('CreateCustomTokenPoolOperation', () => {
           },
         ],
       }),
-    ).toThrowError('Invalid tokens');
+    ).toThrow('Invalid tokens');
   });
 
   it('throws if token owner is empty string', () => {
@@ -262,7 +262,7 @@ describe('CreateCustomTokenPoolOperation', () => {
           },
         ],
       }),
-    ).toThrowError('Invalid tokens');
+    ).toThrow('Invalid tokens');
   });
 
   it('throws if token owner is not valid address', () => {
@@ -278,7 +278,7 @@ describe('CreateCustomTokenPoolOperation', () => {
           },
         ],
       }),
-    ).toThrowError('Invalid tokens');
+    ).toThrow('Invalid tokens');
   });
 
   it('validates params', () => {

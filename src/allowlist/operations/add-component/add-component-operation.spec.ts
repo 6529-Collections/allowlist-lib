@@ -27,7 +27,7 @@ describe('AddComponentOperation', () => {
         name: 'Component 1',
         description: 'Component 1 description',
       }),
-    ).toThrowError('Missing id');
+    ).toThrow('Missing id');
   });
 
   it('should throw an error if id is not a string', () => {
@@ -38,7 +38,7 @@ describe('AddComponentOperation', () => {
         name: 'Component 1',
         description: 'Component 1 description',
       }),
-    ).toThrowError('Invalid id');
+    ).toThrow('Invalid id');
   });
 
   it('should throw an error if id is empty', () => {
@@ -49,7 +49,7 @@ describe('AddComponentOperation', () => {
         name: 'Component 1',
         description: 'Component 1 description',
       }),
-    ).toThrowError('Invalid id');
+    ).toThrow('Invalid id');
   });
 
   it('should throw an error if phaseId is missing', () => {
@@ -59,7 +59,7 @@ describe('AddComponentOperation', () => {
         name: 'Component 1',
         description: 'Component 1 description',
       }),
-    ).toThrowError('Missing phaseId');
+    ).toThrow('Missing phaseId');
   });
 
   it('should throw an error if phaseId is not a string', () => {
@@ -70,7 +70,7 @@ describe('AddComponentOperation', () => {
         name: 'Component 1',
         description: 'Component 1 description',
       }),
-    ).toThrowError('Invalid phaseId');
+    ).toThrow('Invalid phaseId');
   });
 
   it('should throw an error if phaseId is empty', () => {
@@ -81,7 +81,7 @@ describe('AddComponentOperation', () => {
         name: 'Component 1',
         description: 'Component 1 description',
       }),
-    ).toThrowError('Invalid phaseId');
+    ).toThrow('Invalid phaseId');
   });
 
   it('should throw an error if name is missing', () => {
@@ -91,7 +91,7 @@ describe('AddComponentOperation', () => {
         phaseId: 'phase-1',
         description: 'Component 1 description',
       }),
-    ).toThrowError('Missing name');
+    ).toThrow('Missing name');
   });
 
   it('should throw an error if name is not a string', () => {
@@ -102,7 +102,7 @@ describe('AddComponentOperation', () => {
         name: 1,
         description: 'Component 1 description',
       }),
-    ).toThrowError('Invalid name');
+    ).toThrow('Invalid name');
   });
 
   it('should throw an error if name is empty', () => {
@@ -113,7 +113,7 @@ describe('AddComponentOperation', () => {
         name: '',
         description: 'Component 1 description',
       }),
-    ).toThrowError('Invalid name');
+    ).toThrow('Invalid name');
   });
 
   it('should throw an error if description is missing', () => {
@@ -123,7 +123,7 @@ describe('AddComponentOperation', () => {
         phaseId: 'phase-1',
         name: 'Component 1',
       }),
-    ).toThrowError('Missing description');
+    ).toThrow('Missing description');
   });
 
   it('should throw an error if description is not a string', () => {
@@ -134,7 +134,7 @@ describe('AddComponentOperation', () => {
         name: 'Component 1',
         description: 1,
       }),
-    ).toThrowError('Invalid description');
+    ).toThrow('Invalid description');
   });
 
   it('should throw an error if description is empty', () => {
@@ -145,7 +145,7 @@ describe('AddComponentOperation', () => {
         name: 'Component 1',
         description: '',
       }),
-    ).toThrowError('Invalid description');
+    ).toThrow('Invalid description');
   });
 
   it('should validate params', () => {
@@ -156,7 +156,7 @@ describe('AddComponentOperation', () => {
         name: 'Component 1',
         description: 'Component 1 description',
       }),
-    ).not.toThrowError();
+    ).not.toThrow();
   });
 
   it('should add a new component', () => {
@@ -180,6 +180,6 @@ describe('AddComponentOperation', () => {
         params: anAddComponentParams,
         state: state,
       }),
-    ).toThrowError(`Phase '${anAddComponentParams.phaseId}' does not exist`);
+    ).toThrow(`Phase '${anAddComponentParams.phaseId}' does not exist`);
   });
 });

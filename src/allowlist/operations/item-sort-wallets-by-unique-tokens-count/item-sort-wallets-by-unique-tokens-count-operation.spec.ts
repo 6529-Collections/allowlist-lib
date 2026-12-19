@@ -40,15 +40,15 @@ describe('ItemSortWalletsByUniqueTokensCountOperation', () => {
   });
 
   it('throws error if itemId is missing', () => {
-    expect(() => op.validate({})).toThrowError('Missing itemId');
+    expect(() => op.validate({})).toThrow('Missing itemId');
   });
 
   it('throws error if itemId is not a string', () => {
-    expect(() => op.validate({ itemId: 1 })).toThrowError('Invalid itemId');
+    expect(() => op.validate({ itemId: 1 })).toThrow('Invalid itemId');
   });
 
   it('throws error if itemId is empty', () => {
-    expect(() => op.validate({ itemId: '' })).toThrowError('Invalid itemId');
+    expect(() => op.validate({ itemId: '' })).toThrow('Invalid itemId');
   });
 
   it('returns true if params are valid', () => {

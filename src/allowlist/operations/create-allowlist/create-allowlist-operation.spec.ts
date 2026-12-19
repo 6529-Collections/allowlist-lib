@@ -114,7 +114,7 @@ describe('CreateAllowlistOperation', () => {
         },
         state: state,
       }),
-    ).toThrowError('Allowlist already exists');
+    ).toThrow('Allowlist already exists');
   });
 
   it('should add allowlist', () => {

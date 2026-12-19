@@ -47,7 +47,7 @@ describe('ItemSelectTokenIdsOperation', () => {
       op.validate({
         tokenIds: '1,2,3',
       }),
-    ).toThrowError('Missing itemId');
+    ).toThrow('Missing itemId');
   });
 
   it('throws error if itemId is not a string', () => {
@@ -56,7 +56,7 @@ describe('ItemSelectTokenIdsOperation', () => {
         itemId: 1,
         tokenIds: '1,2,3',
       }),
-    ).toThrowError('Invalid itemId');
+    ).toThrow('Invalid itemId');
   });
 
   it('throws error if itemId is empty', () => {
@@ -65,7 +65,7 @@ describe('ItemSelectTokenIdsOperation', () => {
         itemId: '',
         tokenIds: '1,2,3',
       }),
-    ).toThrowError('Invalid itemId');
+    ).toThrow('Invalid itemId');
   });
 
   it('throws error if tokenIds is missing', () => {
@@ -73,7 +73,7 @@ describe('ItemSelectTokenIdsOperation', () => {
       op.validate({
         itemId: 'item-1',
       }),
-    ).toThrowError('Missing tokenIds');
+    ).toThrow('Missing tokenIds');
   });
 
   it('throws error if tokenIds is not a string', () => {
@@ -82,7 +82,7 @@ describe('ItemSelectTokenIdsOperation', () => {
         itemId: 'item-1',
         tokenIds: 1,
       }),
-    ).toThrowError('Invalid tokenIds');
+    ).toThrow('Invalid tokenIds');
   });
 
   it('throws error if tokenIds is empty', () => {
@@ -91,7 +91,7 @@ describe('ItemSelectTokenIdsOperation', () => {
         itemId: 'item-1',
         tokenIds: '',
       }),
-    ).toThrowError('Invalid tokenIds');
+    ).toThrow('Invalid tokenIds');
   });
 
   it('throws error if itemIds is not valid', () => {
@@ -100,7 +100,7 @@ describe('ItemSelectTokenIdsOperation', () => {
         itemId: 'item-1',
         tokenIds: '1,2,3,x',
       }),
-    ).toThrowError('Invalid tokenIds');
+    ).toThrow('Invalid tokenIds');
   });
 
   it('validates params', () => {

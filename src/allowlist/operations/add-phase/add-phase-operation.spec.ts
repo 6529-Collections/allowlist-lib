@@ -5,92 +5,27 @@ import { defaultLogFactory } from '../../../logging/logging-emitter';
 describe('AddPhaseOperation', () => {
   const op = new AddPhaseOperation(defaultLogFactory);
 
-  it('should throw an error if id is missing', () => {
-    expect(() =>
-      op.validate({
-        name: 'Phase 1',
-        description: 'Phase 1 description',
-      }),
-    ).toThrowError('Missing id');
-  });
+  const phase = {
+    id: 'phase-1',
+    name: 'Phase 1',
+    description: 'Phase 1 description',
+  };
+  for (const field of ['id', 'name', 'description']) {
+    it(`should throw an error if ${field} is missing`, () => {
+      const input = { ...phase };
+      delete input[field];
+      expect(() => op.validate(input)).toThrow(`Missing ${field}`);
+    });
 
-  it('should throw an error if id is not a string', () => {
-    expect(() =>
-      op.validate({
-        id: 1,
-        name: 'Phase 1',
-        description: 'Phase 1 description',
-      }),
-    ).toThrowError('Invalid id');
-  });
-
-  it('should throw an error if id is empty', () => {
-    expect(() =>
-      op.validate({
-        id: '',
-        name: 'Phase 1',
-        description: 'Phase 1 description',
-      }),
-    ).toThrowError('Invalid id');
-  });
-
-  it('should throw an error if name is missing', () => {
-    expect(() =>
-      op.validate({
-        id: 'phase-1',
-        description: 'Phase 1 description',
-      }),
-    ).toThrowError('Missing name');
-  });
-
-  it('should throw an error if name is not a string', () => {
-    expect(() =>
-      op.validate({
-        id: 'phase-1',
-        name: 1,
-        description: 'Phase 1 description',
-      }),
-    ).toThrowError('Invalid name');
-  });
-
-  it('should throw an error if name is empty', () => {
-    expect(() =>
-      op.validate({
-        id: 'phase-1',
-        name: '',
-        description: 'Phase 1 description',
-      }),
-    ).toThrowError('Invalid name');
-  });
-
-  it('should throw an error if description is missing', () => {
-    expect(() =>
-      op.validate({
-        id: 'phase-1',
-        name: 'Phase 1',
-      }),
-    ).toThrowError('Missing description');
-  });
-
-  it('should throw an error if description is not a string', () => {
-    expect(() =>
-      op.validate({
-        id: 'phase-1',
-        name: 'Phase 1',
-        description: 1,
-      }),
-    ).toThrowError('Invalid description');
-  });
-
-  it('should throw an error if description is empty', () => {
-    expect(() =>
-      op.validate({
-        id: 'phase-1',
-        name: 'Phase 1',
-        description: '',
-      }),
-    ).toThrowError('Invalid description');
-  });
+    it.each([
+      ['not a string', 1],
+      ['empty', ''],
+    ])(`should throw an error if ${field} is %s`, (_, value) => {
+      expect(() => op.validate({ ...phase, [field]: value })).toThrow(
+        `Invalid ${field}`,
+      );
+    });
+  }
 
   it('should validate a valid params object', () => {
     expect(() =>
@@ -99,7 +34,7 @@ describe('AddPhaseOperation', () => {
         name: 'Phase 1',
         description: 'Phase 1 description',
       }),
-    ).not.toThrowError();
+    ).not.toThrow();
   });
 
   it('should add a new phase with correct insertion order', () => {

@@ -22,128 +22,22 @@ describe('CreateWalletPoolOperation', () => {
     };
   });
 
-  it('throws if id is missing', () => {
-    expect(() =>
-      op.validate({
-        name: 'wp 1',
-        description: 'wp 1 description',
-        wallets: [
-          '0xfd22004806a6846ea67ad883356be810f0428793',
-          '0xc6400a5584db71e41b0e5dfbdc769b54b91256cd',
-        ],
-      }),
-    ).toThrowError('Missing id');
-  });
+  for (const field of ['id', 'name', 'description']) {
+    it(`throws if ${field} is missing`, () => {
+      const input = { ...params };
+      delete input[field];
+      expect(() => op.validate(input)).toThrow(`Missing ${field}`);
+    });
 
-  it('throws if id is not a string', () => {
-    expect(() =>
-      op.validate({
-        id: 1,
-        name: 'wp 1',
-        description: 'wp 1 description',
-        wallets: [
-          '0xfd22004806a6846ea67ad883356be810f0428793',
-          '0xc6400a5584db71e41b0e5dfbdc769b54b91256cd',
-        ],
-      }),
-    ).toThrowError('Invalid id');
-  });
-
-  it('throws if id is empty', () => {
-    expect(() =>
-      op.validate({
-        id: '',
-        name: 'wp 1',
-        description: 'wp 1 description',
-        wallets: [
-          '0xfd22004806a6846ea67ad883356be810f0428793',
-          '0xc6400a5584db71e41b0e5dfbdc769b54b91256cd',
-        ],
-      }),
-    ).toThrowError('Invalid id');
-  });
-
-  it('throws if name is missing', () => {
-    expect(() =>
-      op.validate({
-        id: 'wp-1',
-        description: 'wp 1 description',
-        wallets: [
-          '0xfd22004806a6846ea67ad883356be810f0428793',
-          '0xc6400a5584db71e41b0e5dfbdc769b54b91256cd',
-        ],
-      }),
-    ).toThrowError('Missing name');
-  });
-
-  it('throws if name is not a string', () => {
-    expect(() =>
-      op.validate({
-        id: 'wp-1',
-        name: 1,
-        description: 'wp 1 description',
-        wallets: [
-          '0xfd22004806a6846ea67ad883356be810f0428793',
-          '0xc6400a5584db71e41b0e5dfbdc769b54b91256cd',
-        ],
-      }),
-    ).toThrowError('Invalid name');
-  });
-
-  it('throws if name is empty', () => {
-    expect(() =>
-      op.validate({
-        id: 'wp-1',
-        name: '',
-        description: 'wp 1 description',
-        wallets: [
-          '0xfd22004806a6846ea67ad883356be810f0428793',
-          '0xc6400a5584db71e41b0e5dfbdc769b54b91256cd',
-        ],
-      }),
-    ).toThrowError('Invalid name');
-  });
-
-  it('throws if description is missing', () => {
-    expect(() =>
-      op.validate({
-        id: 'wp-1',
-        name: 'wp 1',
-        wallets: [
-          '0xfd22004806a6846ea67ad883356be810f0428793',
-          '0xc6400a5584db71e41b0e5dfbdc769b54b91256cd',
-        ],
-      }),
-    ).toThrowError('Missing description');
-  });
-
-  it('throws if description is not a string', () => {
-    expect(() =>
-      op.validate({
-        id: 'wp-1',
-        name: 'wp 1',
-        description: 1,
-        wallets: [
-          '0xfd22004806a6846ea67ad883356be810f0428793',
-          '0xc6400a5584db71e41b0e5dfbdc769b54b91256cd',
-        ],
-      }),
-    ).toThrowError('Invalid description');
-  });
-
-  it('throws if description is empty', () => {
-    expect(() =>
-      op.validate({
-        id: 'wp-1',
-        name: 'wp 1',
-        description: '',
-        wallets: [
-          '0xfd22004806a6846ea67ad883356be810f0428793',
-          '0xc6400a5584db71e41b0e5dfbdc769b54b91256cd',
-        ],
-      }),
-    ).toThrowError('Invalid description');
-  });
+    it.each([
+      ['not a string', 1],
+      ['empty', ''],
+    ])(`throws if ${field} is %s`, (_, value) => {
+      expect(() => op.validate({ ...params, [field]: value })).toThrow(
+        `Invalid ${field}`,
+      );
+    });
+  }
 
   it('throws if wallets is missing', () => {
     expect(() =>
@@ -152,7 +46,7 @@ describe('CreateWalletPoolOperation', () => {
         name: 'wp 1',
         description: 'wp 1 description',
       }),
-    ).toThrowError('Missing wallets');
+    ).toThrow('Missing wallets');
   });
 
   it('throws if wallets is not an array', () => {
@@ -163,7 +57,7 @@ describe('CreateWalletPoolOperation', () => {
         description: 'wp 1 description',
         wallets: 1,
       }),
-    ).toThrowError('Invalid wallets');
+    ).toThrow('Invalid wallets');
   });
 
   it('throws if wallets is empty', () => {
@@ -174,7 +68,7 @@ describe('CreateWalletPoolOperation', () => {
         description: 'wp 1 description',
         wallets: [],
       }),
-    ).toThrowError('Invalid wallets');
+    ).toThrow('Invalid wallets');
   });
 
   it('throws if wallets contains non-string values', () => {
@@ -185,7 +79,7 @@ describe('CreateWalletPoolOperation', () => {
         description: 'wp 1 description',
         wallets: [1, 2],
       }),
-    ).toThrowError('Invalid wallets');
+    ).toThrow('Invalid wallets');
   });
 
   it('throws if wallets contains empty strings', () => {
@@ -196,7 +90,7 @@ describe('CreateWalletPoolOperation', () => {
         description: 'wp 1 description',
         wallets: ['', ''],
       }),
-    ).toThrowError('Invalid wallets');
+    ).toThrow('Invalid wallets');
   });
 
   it('throws if wallets contains invalid addresses', () => {
@@ -207,7 +101,7 @@ describe('CreateWalletPoolOperation', () => {
         description: 'wp 1 description',
         wallets: ['0x123', '0x456'],
       }),
-    ).toThrowError('Invalid wallets');
+    ).toThrow('Invalid wallets');
   });
 
   it('throws if wallets contains duplicate addresses', () => {
@@ -221,7 +115,7 @@ describe('CreateWalletPoolOperation', () => {
           '0xfd22004806a6846ea67ad883356be810f0428793',
         ],
       }),
-    ).toThrowError('Invalid wallets');
+    ).toThrow('Invalid wallets');
   });
 
   it('validates params', () => {

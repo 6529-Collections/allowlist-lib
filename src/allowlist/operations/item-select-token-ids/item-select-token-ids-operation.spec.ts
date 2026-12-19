@@ -9,9 +9,12 @@ import {
 } from '../../state-types/allowlist-state.test.fixture';
 import { ItemSelectTokenIdsOperation } from './item-select-token-ids-operation';
 import { ItemSelectTokenIdsParams } from './item-select-token-ids.types';
+import { itValidatesItemTokenIds } from '../item-validation.test.fixture';
 
 describe('ItemSelectTokenIdsOperation', () => {
   const op = new ItemSelectTokenIdsOperation(defaultLogFactory);
+  itValidatesItemTokenIds(op);
+
   let state: AllowlistState;
   let params: ItemSelectTokenIdsParams;
 
@@ -40,67 +43,6 @@ describe('ItemSelectTokenIdsOperation', () => {
       itemId: 'item-1',
       tokenIds: '1,2,3',
     };
-  });
-
-  it('throws error if itemId is missing', () => {
-    expect(() =>
-      op.validate({
-        tokenIds: '1,2,3',
-      }),
-    ).toThrowError('Missing itemId');
-  });
-
-  it('throws error if itemId is not a string', () => {
-    expect(() =>
-      op.validate({
-        itemId: 1,
-        tokenIds: '1,2,3',
-      }),
-    ).toThrowError('Invalid itemId');
-  });
-
-  it('throws error if itemId is empty', () => {
-    expect(() =>
-      op.validate({
-        itemId: '',
-        tokenIds: '1,2,3',
-      }),
-    ).toThrowError('Invalid itemId');
-  });
-
-  it('throws error if tokenIds is missing', () => {
-    expect(() =>
-      op.validate({
-        itemId: 'item-1',
-      }),
-    ).toThrowError('Missing tokenIds');
-  });
-
-  it('throws error if tokenIds is not a string', () => {
-    expect(() =>
-      op.validate({
-        itemId: 'item-1',
-        tokenIds: 1,
-      }),
-    ).toThrowError('Invalid tokenIds');
-  });
-
-  it('throws error if tokenIds is empty', () => {
-    expect(() =>
-      op.validate({
-        itemId: 'item-1',
-        tokenIds: '',
-      }),
-    ).toThrowError('Invalid tokenIds');
-  });
-
-  it('throws error if itemIds is not valid', () => {
-    expect(() =>
-      op.validate({
-        itemId: 'item-1',
-        tokenIds: '1,2,3,x',
-      }),
-    ).toThrowError('Invalid tokenIds');
   });
 
   it('validates params', () => {

@@ -9,9 +9,12 @@ import {
   anAllowlistState,
 } from '../../../allowlist/state-types/allowlist-state.test.fixture';
 import { anAllowlistSmallItemTokens } from '../../state-types/allowlist-state.test.fixture.large';
+import { itValidatesItemId } from '../item-validation.test.fixture';
 
 describe('ItemSortWalletsByTotalTokensCountOperation', () => {
   const op = new ItemSortWalletsByTotalTokensCountOperation(defaultLogFactory);
+  itValidatesItemId(op);
+
   let state: AllowlistState;
   let params: ItemSortWalletsByTotalTokensCountParams;
 
@@ -37,18 +40,6 @@ describe('ItemSortWalletsByTotalTokensCountOperation', () => {
     params = {
       itemId: 'item-1',
     };
-  });
-
-  it('throws error if itemId is missing', () => {
-    expect(() => op.validate({})).toThrowError('Missing itemId');
-  });
-
-  it('throws error if itemId is not a string', () => {
-    expect(() => op.validate({ itemId: 1 })).toThrowError('Invalid itemId');
-  });
-
-  it('throws error if itemId is empty', () => {
-    expect(() => op.validate({ itemId: '' })).toThrowError('Invalid itemId');
   });
 
   it('returns true if params are valid', () => {

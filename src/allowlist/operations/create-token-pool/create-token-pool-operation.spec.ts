@@ -72,7 +72,7 @@ describe('CreateTokenPoolOperation', () => {
         contract: '0x123',
         blockNo: 123,
       }),
-    ).toThrowError('Missing id');
+    ).toThrow('Missing id');
   });
 
   it('throws if id is not a string', () => {
@@ -85,7 +85,7 @@ describe('CreateTokenPoolOperation', () => {
         contract: '0x123',
         blockNo: 123,
       }),
-    ).toThrowError('Invalid id');
+    ).toThrow('Invalid id');
   });
 
   it('throws if id is empty', () => {
@@ -98,49 +98,25 @@ describe('CreateTokenPoolOperation', () => {
         contract: '0x123',
         blockNo: 123,
       }),
-    ).toThrowError('Invalid id');
+    ).toThrow('Invalid id');
   });
 
-  it('throws if tokenIds is present but not a string or null or undefined', () => {
+  it.each([
+    ['present but not a string or null or undefined', 1],
+    ['a empty string', ''],
+    ['a string with invalid format', '1,2,3,x'],
+  ])('throws if tokenIds is %s', (_, tokenIds) => {
     expect(() =>
       op.validate({
         id: 'tp-2',
         name: 'tp 2',
         description: 'tp 2 description',
-        tokenIds: 1,
+        tokenIds,
         contract: '0x123',
         blockNo: 123,
         consolidateBlockNo: null,
       }),
-    ).toThrowError('Invalid tokenIds');
-  });
-
-  it('throws if tokenIds is a empty string', () => {
-    expect(() =>
-      op.validate({
-        id: 'tp-2',
-        name: 'tp 2',
-        description: 'tp 2 description',
-        tokenIds: '',
-        contract: '0x123',
-        blockNo: 123,
-        consolidateBlockNo: null,
-      }),
-    ).toThrowError('Invalid tokenIds');
-  });
-
-  it('throws if tokenIds is a string with invalid format', () => {
-    expect(() =>
-      op.validate({
-        id: 'tp-2',
-        name: 'tp 2',
-        description: 'tp 2 description',
-        tokenIds: '1,2,3,x',
-        contract: '0x123',
-        blockNo: 123,
-        consolidateBlockNo: null,
-      }),
-    ).toThrowError('Invalid tokenIds');
+    ).toThrow('Invalid tokenIds');
   });
 
   it('throws if transferPoolId is missing', () => {
@@ -153,7 +129,7 @@ describe('CreateTokenPoolOperation', () => {
         blockNo: 123,
         consolidateBlockNo: null,
       }),
-    ).toThrowError('Missing contract');
+    ).toThrow('Missing contract');
   });
 
   it('throws if transferPoolId is not a string', () => {
@@ -166,7 +142,7 @@ describe('CreateTokenPoolOperation', () => {
         contract: 123,
         blockNo: 123,
       }),
-    ).toThrowError('Invalid contract');
+    ).toThrow('Invalid contract');
   });
 
   it('throws if transferPoolId is empty', () => {
@@ -179,7 +155,7 @@ describe('CreateTokenPoolOperation', () => {
         contract: '',
         blockNo: 123,
       }),
-    ).toThrowError('Invalid contract');
+    ).toThrow('Invalid contract');
   });
 
   it('validates if tokenIds is null', () => {
@@ -224,7 +200,11 @@ describe('CreateTokenPoolOperation', () => {
     ).not.toThrow();
   });
 
-  it('throws if consolidateBlockNo is not a number or null', () => {
+  it.each([
+    ['not a number or null', '123'],
+    ['a negative number', -1],
+    ['a float number', 1.1],
+  ])('throws if consolidateBlockNo is %s', (_, consolidateBlockNo) => {
     expect(() =>
       op.validate({
         id: 'tp-2',
@@ -233,37 +213,9 @@ describe('CreateTokenPoolOperation', () => {
         tokenIds: null,
         contract: '0x123',
         blockNo: 123,
-        consolidateBlockNo: '123',
+        consolidateBlockNo,
       }),
-    ).toThrowError('Invalid consolidateBlockNo');
-  });
-
-  it('throws if consolidateBlockNo is a negative number', () => {
-    expect(() =>
-      op.validate({
-        id: 'tp-2',
-        name: 'tp 2',
-        description: 'tp 2 description',
-        tokenIds: null,
-        contract: '0x123',
-        blockNo: 123,
-        consolidateBlockNo: -1,
-      }),
-    ).toThrowError('Invalid consolidateBlockNo');
-  });
-
-  it('throws if consolidateBlockNo is a float number', () => {
-    expect(() =>
-      op.validate({
-        id: 'tp-2',
-        name: 'tp 2',
-        description: 'tp 2 description',
-        tokenIds: null,
-        contract: '0x123',
-        blockNo: 123,
-        consolidateBlockNo: 1.1,
-      }),
-    ).toThrowError('Invalid consolidateBlockNo');
+    ).toThrow('Invalid consolidateBlockNo');
   });
 
   it('validates if consolidateBlockNo is null', () => {

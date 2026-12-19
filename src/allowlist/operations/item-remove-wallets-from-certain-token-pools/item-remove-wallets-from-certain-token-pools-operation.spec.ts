@@ -97,7 +97,7 @@ describe('ItemRemoveWalletsFromCertainTokenPoolsOperation', () => {
         ...params,
         itemId: undefined as any,
       }),
-    ).toThrowError();
+    ).toThrow();
   });
 
   it('throws if itemId is not a string', () => {
@@ -106,7 +106,7 @@ describe('ItemRemoveWalletsFromCertainTokenPoolsOperation', () => {
         ...params,
         itemId: 123 as any,
       }),
-    ).toThrowError();
+    ).toThrow();
   });
 
   it('throws if itemId is empty', () => {
@@ -115,7 +115,7 @@ describe('ItemRemoveWalletsFromCertainTokenPoolsOperation', () => {
         ...params,
         itemId: '',
       }),
-    ).toThrowError();
+    ).toThrow();
   });
 
   it('throws if pools is missing', () => {
@@ -124,7 +124,7 @@ describe('ItemRemoveWalletsFromCertainTokenPoolsOperation', () => {
         ...params,
         pools: undefined as any,
       }),
-    ).toThrowError();
+    ).toThrow();
   });
 
   it('throws if pools is not an array', () => {
@@ -133,7 +133,7 @@ describe('ItemRemoveWalletsFromCertainTokenPoolsOperation', () => {
         ...params,
         pools: 123 as any,
       }),
-    ).toThrowError();
+    ).toThrow();
   });
 
   it('throws if pools is empty', () => {
@@ -142,7 +142,7 @@ describe('ItemRemoveWalletsFromCertainTokenPoolsOperation', () => {
         ...params,
         pools: [],
       }),
-    ).toThrowError();
+    ).toThrow();
   });
 
   it('throws if pools contains non-object values', () => {
@@ -151,7 +151,7 @@ describe('ItemRemoveWalletsFromCertainTokenPoolsOperation', () => {
         ...params,
         pools: [...params.pools, 123 as any],
       }),
-    ).toThrowError();
+    ).toThrow();
   });
 
   it('throws if pools contains empty objects', () => {
@@ -160,7 +160,7 @@ describe('ItemRemoveWalletsFromCertainTokenPoolsOperation', () => {
         ...params,
         pools: [...params.pools, {} as any],
       }),
-    ).toThrowError();
+    ).toThrow();
   });
 
   it('throws if pools contains objects with missing poolType', () => {
@@ -169,7 +169,7 @@ describe('ItemRemoveWalletsFromCertainTokenPoolsOperation', () => {
         ...params,
         pools: [...params.pools, { poolId: 'pool-1' } as any],
       }),
-    ).toThrowError();
+    ).toThrow();
   });
 
   it('throws if pools contains objects with missing poolId', () => {
@@ -178,7 +178,7 @@ describe('ItemRemoveWalletsFromCertainTokenPoolsOperation', () => {
         ...params,
         pools: [...params.pools, { poolType: Pool.TOKEN_POOL } as any],
       }),
-    ).toThrowError();
+    ).toThrow();
   });
 
   it('throws if pools contains objects with invalid poolType', () => {
@@ -190,7 +190,7 @@ describe('ItemRemoveWalletsFromCertainTokenPoolsOperation', () => {
           { poolType: 'invalid-pool-type', poolId: 'pool-1' } as any,
         ],
       }),
-    ).toThrowError();
+    ).toThrow();
   });
 
   it('throws if pools contains objects with empty poolType', () => {
@@ -199,7 +199,7 @@ describe('ItemRemoveWalletsFromCertainTokenPoolsOperation', () => {
         ...params,
         pools: [...params.pools, { poolType: '', poolId: 'pool-1' } as any],
       }),
-    ).toThrowError();
+    ).toThrow();
   });
 
   it('throws if pools contains objects with empty poolId', () => {
@@ -208,7 +208,7 @@ describe('ItemRemoveWalletsFromCertainTokenPoolsOperation', () => {
         ...params,
         pools: [...params.pools, { poolType: Pool.TOKEN_POOL, poolId: '' }],
       }),
-    ).toThrowError();
+    ).toThrow();
   });
 
   it('throws if pools contains objects with non string poolId', () => {
@@ -220,7 +220,7 @@ describe('ItemRemoveWalletsFromCertainTokenPoolsOperation', () => {
           { poolType: Pool.TOKEN_POOL, poolId: 123 as any },
         ],
       }),
-    ).toThrowError();
+    ).toThrow();
   });
 
   it('validates params', () => {

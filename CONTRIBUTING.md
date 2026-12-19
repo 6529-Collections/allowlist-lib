@@ -3,6 +3,9 @@
 This repository holds `@6529-collections/allowlist-lib`, the TypeScript
 library that builds NFT allowlists.
 
+Use Node.js 22 for local development to match the test workflow. The
+separate package check verifies compatibility with Node.js 18 consumers.
+
 ## Reporting a bug
 
 Report bugs, ideas and documentation problems as

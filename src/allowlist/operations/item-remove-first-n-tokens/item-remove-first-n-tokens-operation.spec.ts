@@ -9,9 +9,12 @@ import {
 import { anAllowlistLargeItemTokens } from '../../state-types/allowlist-state.test.fixture.large';
 import { ItemRemoveFirstNTokensOperation } from './item-remove-first-n-tokens-operation';
 import { ItemRemoveFirstNTokensParams } from './item-remove-first-n-tokens.types';
+import { itValidatesItemCount } from '../item-validation.test.fixture';
 
 describe('ItemRemoveFirstNTokensOperation', () => {
   const op = new ItemRemoveFirstNTokensOperation(defaultLogFactory);
+  itValidatesItemCount(op);
+
   let state: AllowlistState;
   let params: ItemRemoveFirstNTokensParams;
 
@@ -35,49 +38,6 @@ describe('ItemRemoveFirstNTokensOperation', () => {
       itemId: 'item-1',
       count: 2,
     };
-  });
-
-  it('throws error if itemId is missing', () => {
-    expect(() =>
-      op.validate({
-        count: 2,
-      }),
-    ).toThrow('Missing itemId');
-  });
-
-  it('throws error if itemId is not a string', () => {
-    expect(() =>
-      op.validate({
-        itemId: 1,
-        count: 2,
-      }),
-    ).toThrow('Invalid itemId');
-  });
-
-  it('throws error if count is missing', () => {
-    expect(() =>
-      op.validate({
-        itemId: 'item-1',
-      }),
-    ).toThrow('Missing count');
-  });
-
-  it('throws error if count is not a number', () => {
-    expect(() =>
-      op.validate({
-        itemId: 'item-1',
-        count: '2',
-      }),
-    ).toThrow('Invalid count');
-  });
-
-  it('throws error if count is negative', () => {
-    expect(() =>
-      op.validate({
-        itemId: 'item-1',
-        count: -1,
-      }),
-    ).toThrow('Invalid count');
   });
 
   it('validates params', () => {

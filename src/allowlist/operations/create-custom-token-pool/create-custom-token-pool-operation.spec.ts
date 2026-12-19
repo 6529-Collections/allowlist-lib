@@ -186,97 +186,21 @@ describe('CreateCustomTokenPoolOperation', () => {
     ).toThrow('Invalid tokens');
   });
 
-  it('throws if token id is not string', () => {
+  const owner = '0xfd22004806a6846ea67ad883356be810f0428793';
+  it.each([
+    ['throws if token id is not string', { id: 1, owner }],
+    ['throws is token id is empty', { id: '', owner }],
+    ['throws if token missing owner', { id: '1' }],
+    ['throws if token owner is not string', { id: '1', owner: 1 }],
+    ['throws if token owner is empty string', { id: '1', owner: '' }],
+    ['throws if token owner is not valid address', { id: '1', owner: '0x' }],
+  ])('%s', (_, token) => {
     expect(() =>
       op.validate({
         id: 'ctp-2',
         name: 'ctp 2',
         description: 'ctp 2 description',
-        tokens: [
-          {
-            id: 1,
-            owner: '0xfd22004806a6846ea67ad883356be810f0428793',
-          },
-        ],
-      }),
-    ).toThrow('Invalid tokens');
-  });
-
-  it('throws is token id is empty', () => {
-    expect(() =>
-      op.validate({
-        id: 'ctp-2',
-        name: 'ctp 2',
-        description: 'ctp 2 description',
-        tokens: [
-          {
-            id: '',
-            owner: '0xfd22004806a6846ea67ad883356be810f0428793',
-          },
-        ],
-      }),
-    ).toThrow('Invalid tokens');
-  });
-
-  it('throws if token missing owner', () => {
-    expect(() =>
-      op.validate({
-        id: 'ctp-2',
-        name: 'ctp 2',
-        description: 'ctp 2 description',
-        tokens: [
-          {
-            id: '1',
-          },
-        ],
-      }),
-    ).toThrow('Invalid tokens');
-  });
-
-  it('throws if token owner is not string', () => {
-    expect(() =>
-      op.validate({
-        id: 'ctp-2',
-        name: 'ctp 2',
-        description: 'ctp 2 description',
-        tokens: [
-          {
-            id: '1',
-            owner: 1,
-          },
-        ],
-      }),
-    ).toThrow('Invalid tokens');
-  });
-
-  it('throws if token owner is empty string', () => {
-    expect(() =>
-      op.validate({
-        id: 'ctp-2',
-        name: 'ctp 2',
-        description: 'ctp 2 description',
-        tokens: [
-          {
-            id: '1',
-            owner: '',
-          },
-        ],
-      }),
-    ).toThrow('Invalid tokens');
-  });
-
-  it('throws if token owner is not valid address', () => {
-    expect(() =>
-      op.validate({
-        id: 'ctp-2',
-        name: 'ctp 2',
-        description: 'ctp 2 description',
-        tokens: [
-          {
-            id: '1',
-            owner: '0x',
-          },
-        ],
+        tokens: [token],
       }),
     ).toThrow('Invalid tokens');
   });

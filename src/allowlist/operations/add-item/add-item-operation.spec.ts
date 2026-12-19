@@ -259,36 +259,22 @@ describe('AddItemOperation', () => {
     ).toEqual(1);
   });
 
-  it('should throw an error if component does not exist', () => {
+  it.each([
+    ['does not exist', 'item-2', 'Item 2', 'Item 2 description'],
+    ['is not defined', 'item-1', 'Item 1', 'Item 1 description'],
+  ])('should throw an error if component %s', (_, id, name, description) => {
     const state = anAllowlistState();
     expect(() =>
       op.execute({
         params: {
           componentId: 'component-2',
-          id: 'item-2',
-          name: 'Item 2',
-          description: 'Item 2 description',
+          id,
+          name,
+          description,
           poolId: 'token-pool-1',
           poolType: Pool.TOKEN_POOL,
         },
-        state: state,
-      }),
-    ).toThrow("Component 'component-2' does not exist");
-  });
-
-  it('should throw an error if component is not defined', () => {
-    const state = anAllowlistState();
-    expect(() =>
-      op.execute({
-        params: {
-          componentId: 'component-2',
-          id: 'item-1',
-          name: 'Item 1',
-          description: 'Item 1 description',
-          poolId: 'token-pool-1',
-          poolType: Pool.TOKEN_POOL,
-        },
-        state: state,
+        state,
       }),
     ).toThrow("Component 'component-2' does not exist");
   });

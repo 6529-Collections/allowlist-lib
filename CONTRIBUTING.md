@@ -6,6 +6,34 @@ library that builds NFT allowlists.
 Use Node.js 22 for local development to match the test workflow. The
 separate package check verifies compatibility with Node.js 18 consumers.
 
+## Contributing inference
+
+Before you start, check the [help wanted
+issues](https://github.com/6529-Collections/allowlist-lib/labels/help%20wanted). If you
+contribute from outside the team, claim an available issue with that label before
+preparing a pull request. Start with [`examples/basic.cjs`](examples/basic.cjs).
+
+### Check a distribution plan by hand
+
+Use a small fictional pool. Calculate each allocation and the total by hand from the
+operation rules. Then follow the example with the same inputs. Trace one wallet that
+appears in two inputs through each operation.
+
+Repeat with a different input order. Check the documented order and tie rules before
+reporting a difference. Include the expected and observed totals, the first operation
+where they diverge and a small regression example.
+
+You can give an AI agent this starting prompt.
+
+> Check whether the same plan and inputs always produce the expected allocations.
+> Identify the relevant source and one counterexample to try. Give me a plan, the
+> expected result and what remains unverified. Use only public material. Do not post,
+> push or take any live action.
+
+Check each suggestion yourself. Share one reproducible example with the revision you
+checked and what you ruled out. Combine duplicate findings before submitting a report.
+Use [SECURITY.md](SECURITY.md) for sensitive reports.
+
 ## Reporting a bug
 
 Report bugs, ideas and documentation problems as
